@@ -15,6 +15,7 @@ extrakto for Rex. See `README.md` for what it does and how users set it up.
 - Keys and defaults follow extrakto's `@extrakto_*` options.
 - Insert goes through a `block.event` paste, so bracketed paste works; Ctrl-E writes to the pane with `write`.
 - Rex doesn't give modules their file name, so `setup` needs `opts.root`; the `debug.getinfo` fallback only works when loaded from a checkout.
+- The pane may run on another host (a remote session), where `root` doesn't exist. So `command_for` reads `rextracto.py` and `rextracto.conf` from `root` and passes the text to `launcher` (`python -c`), which caches it by content on the pane's host and runs it. Keep the script working from any directory, and ship any file it reads from beside itself the same way.
 - New `setup` options need a matching argparse flag, a README row, and a test.
 
 ## Checks

@@ -57,6 +57,10 @@ rex.bind("prefix/tab", "rextracto")
 
 The action also shows up in the command palette as "Extract Text From This Pane". It opens fzf in a floating layer over the current tab. When you finish, the layer closes and focus returns to the pane.
 
+### Remote sessions
+
+The action works in a remote session too, where the pane runs on another machine. The module reads `rextracto.py` and `rextracto.conf` from `root` on the machine running your config, and passes the text in the pane's command; a small launcher saves it under `~/.cache/rextracto` (or `$XDG_CACHE_HOME/rextracto`) on the pane's machine, one directory per version, and runs it from there. Nothing needs to be installed at the same path there, but that machine needs Python 3.10 or newer and fzf, with `rex` on the pane's `PATH`.
+
 ## Usage
 
 | Key | Action |
@@ -112,7 +116,7 @@ require("rextracto").setup({
 
 | Option | Default | Notes |
 | --- | --- | --- |
-| `root` | | Checkout directory. Required: Rex doesn't give modules their file name. |
+| `root` | | Checkout directory, on the machine running your config. Required: Rex doesn't give modules their file name. |
 | `action` | `rextracto` | Name of the action to define. Call `setup` twice for two variants. |
 | `bounds` | `{ 0.05, 0.05, 0.9, 0.9 }` | The popup as `{ x, y, width, height }` fractions of the window. |
 | `grab_area` | `window full` | Area to start in: a named area, `N` or `window N`. |
